@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #2563EB;
+  --color-secondary: #10B981;
+  --color-tertiary: #6366F1;
+  --color-neutral: #0F172A;
+  --color-surface: #1E293B;
+  --font-sans-strong: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0F172A;
+  --foreground: #F8FAFC;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-strong);
+  background-image: radial-gradient(#334155 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom background for Service Timeline section with blurred nature overlay */
+.service-timeline-bg {
+  position: relative;
+  background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAS0jQR57cXWTYiuD80JlUNjAhFmjBydRbrxNPJ0vaUMUmRzOsEidrAGDbIbSEXd4s8WTXqwMV2KZ_4F6n2r9G8cEFvryLsECESe4J84WqYFnNQUQLVjv06KCwFqy_ODzXFoK9VhHd8FxVqDl-QmFRa6Ym1Nw4RimseyAUXw4R-1jzJqhBRlqyDoX6rd8BiM0C6T_EiMipWWgplCoVFXo9e2fVMdIM1IE6L6J2XUuPnvkdwVplFVkKlcRBTFmJhIOWHvVrrro3tqrgw");
+  background-size: cover;
+  background-position: center;
+}
+
+.service-timeline-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(12, 58, 94, 0.85); /* Tint matching police-navy */
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+.timeline-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Values section background with blurred overlay */
+.values-bg {
+  position: relative;
+  background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByAmocobcM10U63dvA4RYnFt1fseWqCORUKpiinzGZ5XZyMlr0SIcgT1sLU3RzKM5iw0FQggNDn3HqgT5EuWL13WH-oLWD1R-w6ZyZuJNhhBst1YhAokypDfoouRQMSKJ5zI2zKC2oBDRBcpi1hKV17WL6XfjYzgOm6Hsk9LPlE47JK8n4x8DRU5I5IXV_UV556AALEyR3hsnDx-9v1ujFaF8mcVd83IJhGCcizIe5wY_hWigeHbWbsuQHzVpUFDuU44N84GSGV8F7");
+  background-size: cover;
+  background-position: center;
+}
+
+.values-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(12, 58, 94, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+.values-content {
+  position: relative;
+  z-index: 2;
+}
+
+.card-shadow {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.nav-bg {
+  background-color: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
 }
